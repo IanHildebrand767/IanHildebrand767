@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ian Hildebrand — Engineering Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #0d1520;
+    --sidebar: #0a1119;
+    --panel-overlay: rgba(10,17,25,0.82);
+    --line: #24384f;
+    --ink: #eef3f8;
+    --ink-dim: #9db0c4;
+    --accent: #e8720c;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{ font-family: var(--sans); color: var(--ink); background: var(--bg); }
+  a{ color: inherit; text-decoration:none; }
+
+  /* ---------------- sidebar ---------------- */
+  #sidebar{
+    position: fixed;
+    top:0; left:0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px 32px;
+    z-index: 20;
+  }
+  .id-block .tag{ font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing:0.06em; margin-bottom: 10px; }
+  .id-block h1{ font-size: 26px; font-weight: 700; line-height:1.15; }
+  .id-block p{ margin-top: 10px; font-size: 13.5px; color: var(--ink-dim); }
+
+  nav ul{ list-style:none; margin-top: 46px; }
+  nav li{ margin-bottom: 4px; }
+  nav a{
+    display:block;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: var(--ink-dim);
+    padding: 9px 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    transition: color .15s, border-color .15s;
+  }
+  nav a:hover, nav a.active{ color: var(--ink); border-left-color: var(--accent); }
+  nav a .num{ color: var(--accent); margin-right: 8px; }
+
+  .sidebar-foot{ display:flex; gap: 18px; flex-wrap: wrap; }
+  .sidebar-foot a{
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    border-bottom: 1px solid var(--line);
+    margin-right: 16px;
+    display: inline-block;
+  }
+  .sidebar-foot a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------------- panels ---------------- */
+  main{ margin-left: 260px; }
+
+  .panel{
+    min-height: 100vh;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 8vw;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel.photo{
+    background:
+      linear-gradient(var(--panel-overlay), var(--panel-overlay)),
+      repeating-linear-gradient(135deg, rgba(232,114,12,0.10) 0px, rgba(232,114,12,0.10) 2px, transparent 2px, transparent 20px),
+      #0a121d;
+    color: var(--ink);
+  }
+  .photo-tag{
+    position:absolute;
+    bottom: 26px; right: 8vw;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    border: 1px dashed var(--line);
+    padding: 5px 12px;
+    border-radius: 3px;
+  }
+
+  .eyebrow{ font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing:0.06em; margin-bottom: 14px; }
+  .panel h2{ font-size: clamp(30px, 4vw, 46px); font-weight: 700; margin-bottom: 20px; max-width: 16ch; }
+  .panel p.lead{ font-size: 17px; color: var(--ink-dim); max-width: 62ch; line-height:1.65; margin-bottom: 22px; }
+
+  .next-link{
+    margin-top: 34px;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+  .next-link:hover{ color: var(--accent); }
+  .next-link svg{ width:14px; height:14px; }
+
+  /* ---------------- home panel ---------------- */
+  #home{
+    align-items: flex-start;
+  }
+  .avatar{
+    width: 110px; height: 110px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: repeating-linear-gradient(135deg, rgba(232,114,12,0.15) 0px, rgba(232,114,12,0.15) 2px, transparent 2px, transparent 10px), #10192a;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-size: 10px; color: var(--ink-dim); text-align:center;
+    margin-bottom: 30px;
+  }
+
+  /* ---------------- project cards ---------------- */
+  .proj-grid{ display:grid; gap: 20px; margin-top: 10px; max-width: 900px; }
+  .proj-card{
+    border: 1px solid var(--line-bright, #3a5776);
+    border-radius: 4px;
+    padding: 24px 26px;
+    background: rgba(13,21,32,0.55);
+  }
+  .proj-card h3{ font-size: 19px; margin-bottom: 8px; }
+  .proj-card p{ font-size: 14.5px; color: var(--ink-dim); margin-bottom: 14px; }
+  .proj-specs{ display:flex; flex-wrap:wrap; gap: 8px 22px; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+  .proj-specs span{ margin-right: 6px; }
+  .proj-specs b{ color: var(--ink); font-weight: 500; }
+
+  /* ---------------- experience list ---------------- */
+  .exp-list{ max-width: 700px; }
+  .exp-item{ padding: 18px 0; border-top: 1px solid var(--line); }
+  .exp-item:first-child{ border-top: none; }
+  .exp-item .role{ font-weight: 700; font-size: 16px; }
+  .exp-item .org{ font-family: var(--mono); font-size: 12px; color: var(--accent); margin: 4px 0 8px; }
+  .exp-item p{ font-size: 14.5px; color: var(--ink-dim); }
+
+  /* ---------------- skills panel (non-photo) ---------------- */
+  #skills{ background: var(--sidebar); }
+  .skills-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 26px; max-width: 900px; }
+  .skill-cat .label{ font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing:0.05em; margin-bottom: 8px; }
+  .skill-cat p{ font-size: 14.5px; color: var(--ink-dim); }
+
+  /* ---------------- contact ---------------- */
+  #contact{ justify-content: center; align-items:flex-start; }
+  .contact-links{ display:flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+  .contact-links a{ font-family: var(--mono); font-size: 15px; border-bottom: 1px solid var(--line); width: fit-content; padding-bottom: 2px; }
+  .contact-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 860px){
+    #sidebar{ position: static; width: 100%; height: auto; flex-direction: row; align-items:center; padding: 20px 24px; }
+    .id-block p, .sidebar-foot{ display:none; }
+    nav ul{ display:flex; gap: 14px; margin-top:0; margin-left:auto; }
+    nav li{ margin-bottom:0; }
+    nav a{ padding: 0; border-left:none; }
+    nav a .num{ display:none; }
+    main{ margin-left: 0; }
+    .panel{ padding: 60px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="id-block">
+    <div class="tag">ENGINEERING PORTFOLIO</div>
+    <h1>Ian<br>Hildebrand</h1>
+    <p>Engineering &amp; Mathematics, College of the Ozarks — targeting aerospace.</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home"><span class="num">00</span>Home</a></li>
+      <li><a href="#about"><span class="num">01</span>About</a></li>
+      <li><a href="#projects"><span class="num">02</span>Projects</a></li>
+      <li><a href="#experience"><span class="num">03</span>Experience</a></li>
+      <li><a href="#skills"><span class="num">04</span>Skills</a></li>
+      <li><a href="#contact"><span class="num">05</span>Contact</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="mailto:ianscott0511@icloud.com">Email</a>
+    <a href="https://linkedin.com/in/ian-hildebrand-6050241aa" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</aside>
+
+<main>
+
+  <section id="home" class="panel photo">
+    <div class="avatar">/// photo</div>
+    <div class="eyebrow">WELCOME</div>
+    <h2>I build hardware that has to work in the real world.</h2>
+    <p class="lead">Dual-degree Engineering &amp; Mathematics student building a hydraulic recycling press for a capstone and a photography drone from scratch — with an eye on aerospace and NASA's Pathways Program after graduation.</p>
+    <a href="#about" class="next-link">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    <div class="photo-tag">/// drop a shop or field photo here</div>
+  </section>
+
+  <section id="about" class="panel">
+    <div class="eyebrow">01 — ABOUT ME</div>
+    <h2 style="max-width:22ch;">Hands-on by habit, methodical by training.</h2>
+    <p class="lead">I'm a dual-degree Engineering and Mathematics student at College of the Ozarks, graduating May 2027. I've spent my time outside the classroom building things that have to hold up under real loads and real deadlines — a hydraulic press for an art department client, a drone built from individual components rather than a kit, and field time in civil and industrial settings. My long-term goal is an aerospace engineering career, with NASA's Pathways Program as the near-term target after graduation.</p>
+    <a href="#projects" class="next-link">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </section>
+
+  <section id="projects" class="panel photo">
+    <div class="eyebrow">02 — PROJECTS</div>
+    <h2>Independent &amp; capstone builds</h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <h3>Recycled Plastic Heated Press System — Capstone</h3>
+        <p>Leading a 3-person team building a two-stage press for an art department client: a heat stage that bonds recycled PE, PS, and PP without full melt, and a cool stage that holds constant hydraulic pressure to prevent warping.</p>
+        <div class="proj-specs">
+          <span><b>Footprint:</b> 6'×4'×2'</span>
+          <span><b>Pressure:</b> Constant hydraulic</span>
+          <span><b>Materials:</b> PE / PS / PP</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <h3>Photography Drone — Custom Build</h3>
+        <p>A quadcopter designed from the airframe up: structural components optimized in SolidWorks, flight control on a Pixhawk 6C, and a self-designed 3-axis brushless gimbal.</p>
+        <div class="proj-specs">
+          <span><b>Controller:</b> Pixhawk 6C</span>
+          <span><b>Structure:</b> SolidWorks, topology-optimized</span>
+          <span><b>Gimbal:</b> Custom 3-axis brushless</span>
+        </div>
+      </div>
+    </div>
+    <a href="#experience" class="next-link">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    <div class="photo-tag">/// drop CAD renders or build photos here</div>
+  </section>
+
+  <section id="experience" class="panel">
+    <div class="eyebrow">03 — EXPERIENCE</div>
+    <h2>Field &amp; campus roles</h2>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="role">Civil Engineering Intern</div>
+        <div class="org">ARDOT — Yellville, AR</div>
+        <p>Coordinated on-site with civil engineers and surveyors to evaluate infrastructure integrity and support roadway improvement projects.</p>
+      </div>
+      <div class="exp-item">
+        <div class="role">Industrial Engineering Intern</div>
+        <div class="org">Smithfield Foods — Kansas City, MO</div>
+        <p>Shadowed the plant engineer on maintenance and production optimization projects within a high-output processing facility.</p>
+      </div>
+      <div class="exp-item">
+        <div class="role">Math &amp; Physics Tutor</div>
+        <div class="org">College of the Ozarks</div>
+        <p>Support student learning across the calculus series, discrete math, and calculus- and trig-based physics.</p>
+      </div>
+    </div>
+    <a href="#skills" class="next-link">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </section>
+
+  <section id="skills" class="panel">
+    <div class="eyebrow">04 — SKILLS</div>
+    <h2>What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-cat"><div class="label">CAD &amp; Design</div><p>SolidWorks &amp; AutoCAD (Intermediate), topology optimization, FEA</p></div>
+      <div class="skill-cat"><div class="label">Electrical</div><p>Circuit design &amp; analysis, diagnostics, HiL testing, PLC design</p></div>
+      <div class="skill-cat"><div class="label">Robotics &amp; Automation</div><p>KUKA robotic systems, Pixhawk flight controllers</p></div>
+      <div class="skill-cat"><div class="label">Tools &amp; Software</div><p>Python, Arduino, Mathematica, Excel &amp; PowerPoint (Advanced)</p></div>
+    </div>
+    <a href="#contact" class="next-link">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </section>
+
+  <section id="contact" class="panel photo">
+    <div class="eyebrow">05 — CONTACT</div>
+    <h2>Let's talk.</h2>
+    <p class="lead">Open to full-time engineering roles for after graduation, and happy to talk shop about drones, hydraulics, or aerospace.</p>
+    <div class="contact-links">
+      <a href="mailto:ianscott0511@icloud.com">ianscott0511@icloud.com</a>
+      <a href="https://linkedin.com/in/ian-hildebrand-6050241aa" target="_blank" rel="noopener">linkedin.com/in/ian-hildebrand</a>
+      <a href="#" target="_blank" rel="noopener">github.com/IanHildebrand767</a>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
