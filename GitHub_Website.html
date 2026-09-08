@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ian Hildebrand — Engineering Projects</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #0d1520;
+    --bg-panel: #121d2c;
+    --line: #24384f;
+    --line-bright: #3a5776;
+    --ink: #e7eef5;
+    --ink-dim: #93a6ba;
+    --accent: #e8720c;
+    --accent-dim: #9c5a26;
+    --grid: rgba(122,163,197,0.08);
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- header ---------- */
+  header{
+    border-bottom: 1px solid var(--line);
+    padding: 64px 0 40px;
+  }
+  .callsign{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  h1{
+    font-size: clamp(38px, 6vw, 58px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  header p.role{
+    margin-top: 14px;
+    font-size: 18px;
+    color: var(--ink-dim);
+    max-width: 56ch;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 30px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+  .meta-row span, .meta-row a{ margin-right: 22px; display: inline-block; }
+  .meta-row a{ color: var(--ink); border-bottom: 1px solid var(--line-bright); padding-bottom: 1px; }
+  .meta-row a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-tag{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  h2{
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-sub{
+    color: var(--ink-dim);
+    max-width: 60ch;
+    margin-bottom: 36px;
+  }
+
+  /* ---------- project card ---------- */
+  .project{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .project-media{
+    height: 220px;
+    border-bottom: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(135deg, rgba(232,114,12,0.06) 0px, rgba(232,114,12,0.06) 2px, transparent 2px, transparent 18px),
+      #0a121d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position: relative;
+  }
+  .project-media .placeholder-note{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-dim);
+    border: 1px dashed var(--line-bright);
+    padding: 8px 14px;
+    border-radius: 3px;
+    background: rgba(13,21,32,0.6);
+  }
+  .project-body{ padding: 28px 30px 30px; }
+  .project-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .project-head h3{ font-size: 21px; font-weight: 700; }
+  .project-status{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    border: 1px solid var(--accent-dim);
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .project-desc{ color: var(--ink-dim); margin-bottom: 20px; max-width: 62ch; }
+
+  .specs{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .spec dt{
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .spec dd{ font-size: 14.5px; }
+
+  .project-links{ margin-top: 20px; display:flex; gap: 18px; flex-wrap: wrap; }
+  .project-links a{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line-bright);
+    margin-right: 18px;
+    display: inline-block;
+  }
+  .project-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 40px 0 60px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer a{ color: var(--ink-dim); border-bottom: 1px solid var(--line); }
+  footer a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 560px){
+    header{ padding: 44px 0 32px; }
+    section{ padding: 48px 0; }
+    .project-body{ padding: 22px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="callsign">ENGINEERING LOG // I. HILDEBRAND</div>
+    <h1>Ian Hildebrand</h1>
+    <p class="role">Engineering &amp; Mathematics student building hardware from CAD to hydraulics — targeting aerospace, with NASA's Pathways Program as the long game.</p>
+    <div class="meta-row">
+      <span>Independence, MO</span>
+      <a href="mailto:ianscott0511@icloud.com">ianscott0511@icloud.com</a>
+      <a href="https://linkedin.com/in/ian-hildebrand-6050241aa" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="section-tag">// 01 PROJECTS</div>
+    <h2>Independent &amp; capstone builds</h2>
+    <p class="section-sub">Two active projects: a from-scratch photography drone, and a team-led capstone press for recycling plastic into bonded sheet stock.</p>
+
+    <div class="project">
+      <div class="project-media">
+        <span class="placeholder-note">/// drop drone photo or SolidWorks render here</span>
+      </div>
+      <div class="project-body">
+        <div class="project-head">
+          <h3>Photography Drone — Custom Build</h3>
+          <span class="project-status">In progress</span>
+        </div>
+        <p class="project-desc">A quadcopter designed from the airframe up rather than assembled from a kit — structural components optimized in SolidWorks, flight control on a Pixhawk 6C, and a self-designed 3-axis brushless gimbal built to keep a camera stable independent of airframe motion.</p>
+        <dl class="specs">
+          <div class="spec"><dt>Flight controller</dt><dd>Pixhawk 6C</dd></div>
+          <div class="spec"><dt>Structure</dt><dd>SolidWorks, topology-optimized</dd></div>
+          <div class="spec"><dt>Gimbal</dt><dd>Custom 3-axis brushless</dd></div>
+          <div class="spec"><dt>Status</dt><dd>Build &amp; tuning phase</dd></div>
+        </dl>
+        <div class="project-links">
+          <a href="#">CAD gallery →</a>
+          <a href="#">Build log →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-media">
+        <span class="placeholder-note">/// drop press CAD render or shop photo here</span>
+      </div>
+      <div class="project-body">
+        <div class="project-head">
+          <h3>Recycled Plastic Heated Press System</h3>
+          <span class="project-status">Capstone — leading team of 3</span>
+        </div>
+        <p class="project-desc">A two-stage press system for an art department client, built to bond recycled polyethylene, polystyrene, and polypropylene into usable sheet material. The heating stage brings plastic to bonding temperature without full melt; the cooling stage holds constant hydraulic pressure through the set to prevent warping.</p>
+        <dl class="specs">
+          <div class="spec"><dt>Footprint</dt><dd>6' × 4' × 2'</dd></div>
+          <div class="spec"><dt>Stages</dt><dd>Heat press + cool press</dd></div>
+          <div class="spec"><dt>Pressure control</dt><dd>Hydraulic, constant-force</dd></div>
+          <div class="spec"><dt>Materials</dt><dd>PE, PS, PP</dd></div>
+        </dl>
+        <div class="project-links">
+          <a href="#">Design docs →</a>
+          <a href="#">Literature review →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-tag">// 02 BACKGROUND</div>
+    <h2>Field experience</h2>
+    <p class="section-sub">Hands-on time in civil and industrial environments, alongside coursework in engineering and applied mathematics at College of the Ozarks.</p>
+    <dl class="specs" style="border-top:1px solid var(--line); padding-top:18px;">
+      <div class="spec"><dt>Civil Engineering Intern</dt><dd>ARDOT, Yellville AR</dd></div>
+      <div class="spec"><dt>Industrial Engineering Intern</dt><dd>Smithfield Foods, KC MO</dd></div>
+      <div class="spec"><dt>Degrees</dt><dd>B.S. Engineering &amp; B.S. Mathematics, 2027</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <span>© 2026 Ian Hildebrand</span>
+    <a href="mailto:ianscott0511@icloud.com">Get in touch →</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
