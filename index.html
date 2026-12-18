@@ -4,103 +4,177 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b3a5c">
-  <title>Ian S. Hildebrand - Resume</title>
-  <meta property="og:title" content="Ian S. Hildebrand - Resume">
+  <title>Ian S. Hildebrand - Engineer</title>
+  <meta name="description" content="Dual-degree Engineering and Mathematics student at College of the Ozarks (May 2027). Controls, automation, and PLC/HMI design.">
+  <meta property="og:title" content="Ian S. Hildebrand - Engineer">
   <meta property="og:description" content="Dual-degree Engineering and Mathematics student at College of the Ozarks, graduating May 2027.">
   <meta property="og:type" content="website">
   <style>
+    :root { --navy: #1b3a5c; --ink: #1d2733; --muted: #566475; --line: #d7dee6; --bg: #eef1f5; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-           background: #e9edf1; color: #1b3a5c; }
-    header { position: sticky; top: 0; z-index: 10; background: #1b3a5c; color: #fff;
-             padding: 12px 16px; display: flex; justify-content: space-between;
-             align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-    .name { font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
-    .title { font-size: .8rem; color: #dce6ef; }
-    a.btn { background: #fff; color: #1b3a5c; padding: 10px 14px; border-radius: 6px;
-            text-decoration: none; font-weight: 700; font-size: .9rem; white-space: nowrap; }
-    main { max-width: 900px; margin: 0 auto; padding: 12px 8px 32px; }
-    #pages canvas { display: block; width: 100%; height: auto; background: #fff;
-                    margin: 0 auto 12px; box-shadow: 0 1px 6px rgba(0,0,0,.2); }
-    #status { text-align: center; padding: 40px 16px; font-size: 1rem; }
-    #status a { color: #1b3a5c; font-weight: 700; }
-    .hint { text-align: center; font-size: .8rem; color: #5b6b7b; margin: 4px 0 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.55;
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    a { color: var(--navy); }
+
+    .hero { background: var(--navy); color: #fff; padding: 28px 20px 24px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; }
+    .hero .role { margin: 4px 0 0; font-size: 1.05rem; color: #dce6ef; }
+    .hero .loc { margin: 2px 0 0; font-size: .95rem; color: #dce6ef; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+           padding: 0 18px; border-radius: 8px; font-weight: 700; font-size: 1rem;
+           text-decoration: none; border: 2px solid #fff; flex: 1 1 140px; }
+    .btn.primary { background: #fff; color: var(--navy); }
+    .btn.ghost { background: transparent; color: #fff; }
+    .btn:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+
+    main { padding: 16px 12px 40px; }
+    section { background: #fff; border-radius: 12px; padding: 18px 18px 8px; margin: 0 auto 14px;
+              max-width: 760px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--navy); padding-bottom: 8px;
+         border-bottom: 2px solid var(--navy); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 1.2rem; }
+    li { margin-bottom: 6px; }
+
+    .skills { list-style: none; padding: 0; }
+    .skills li { margin-bottom: 12px; }
+    .skills strong { display: block; color: var(--navy); }
+
+    .item { padding: 2px 0 6px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; margin-bottom: 0; }
+    .item h3 { margin: 0; font-size: 1.05rem; color: var(--navy); line-height: 1.3; }
+    .meta { margin: 2px 0 8px; font-size: .92rem; color: var(--muted); }
+    .meta span { display: block; }
+
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 32px; }
+
     @media (min-width: 700px) {
-      main { padding: 20px 16px 40px; }
-      .name { font-size: 1.3rem; }
+      .hero { padding: 40px 24px 32px; }
+      .hero h1 { font-size: 2.4rem; }
+      .btn { flex: 0 0 auto; }
+      main { padding: 24px 16px 56px; }
+      section { padding: 22px 28px 12px; }
+      .meta span { display: inline; }
+      .meta span + span::before { content: " \00b7  "; }
     }
+    @media print { .actions, footer { display: none; } body { background: #fff; } section { box-shadow: none; } }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="name">Ian S. Hildebrand</div>
-      <div class="title">Engineer</div>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Ian S. Hildebrand</h1>
+      <p class="role">Engineer</p>
+      <p class="loc">Independence, MO</p>
+      <div class="actions">
+        <a class="btn primary" href="Hildebrand_Resume.pdf" download>Download PDF</a>
+        <a class="btn ghost" href="mailto:ianscott0511@icloud.com">Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/ian-hildebrand-6050241aa" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <a class="btn" href="Hildebrand_Resume.pdf" download>Download PDF</a>
   </header>
 
   <main>
-    <div id="status">Loading resume...</div>
-    <div id="pages"></div>
-    <p class="hint">Pinch to zoom. Use Download PDF to save a copy.</p>
-    <noscript>
-      <p style="text-align:center"><a href="Hildebrand_Resume.pdf">Open the resume PDF</a></p>
-    </noscript>
+    <section>
+      <h2>Professional Summary</h2>
+      <p>Dual-degree Engineering and Mathematics student (May 2027) with internship experience in industrial manufacturing and civil infrastructure. Currently leading a capstone team designing a PLC/HMI-controlled hydraulic press with multi-zone heater control, sensor integration and safety interlocks. Seeking to apply controls and automation skills to SCADA and industrial automation projects.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li><strong>Electrical</strong>Schematics, Circuit Design &amp; Analysis, Diagnostics, Hardware in the loop (HiL) testing, PLC wiring, I/O design, and Ladder Logic</li>
+        <li><strong>Robotics &amp; Automation</strong>KUKA Robotic Systems</li>
+        <li><strong>Hands-on</strong>3D-Printing (Bambu Studio), Soldering (Hakko Stations), electronic and mechanical assembly and troubleshooting</li>
+        <li><strong>Mechanical</strong>Minor Thermal and Fluid Systems Modeling, Thermal and Topology studies on SolidWorks</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Software</h2>
+      <ul class="skills">
+        <li><strong>CAD/Design Software</strong>SolidWorks &amp; AutoCAD (Intermediate)</li>
+        <li><strong>Tools/Code</strong>Microsoft Excel &amp; PowerPoint (Advanced), Python, Arduino, Mathematica (Intermediate)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>B.S. in Engineering &amp; B.S. in Mathematics</h3>
+        <p class="meta"><span>College of the Ozarks</span><span>Expected Graduation: May 2027</span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Engineering Projects</h2>
+      <div class="item">
+        <h3>Engineering Capstone Lead</h3>
+        <p class="meta"><span>August 2026 &ndash; May 2027</span></p>
+        <ul>
+          <li>Led a 3-person team designing and building a heated hydraulic press for recycling plastic into art sheets for the college&rsquo;s art department</li>
+          <li>Created electrical wiring diagrams with fused relay protection and E-stop/cabinet-door interlocks for an <em>AutomationDirect DL06 PLC</em></li>
+          <li>Designed control logic, alarm thresholds, and alarm interlocks for a web-based HMI simulation of the press, built with AI-assisted development</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="item">
+        <h3>Math Club President</h3>
+        <p class="meta"><span>College of the Ozarks, Point Lookout, MO</span><span>January 2026 &ndash; Present</span></p>
+        <ul>
+          <li>Lead 6-15 club members in organizing events, lectures, and community service projects</li>
+          <li>Coordinate with faculty to grow membership and host speakers</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Math and Physics Tutor</h3>
+        <p class="meta"><span>College of the Ozarks, Point Lookout, MO</span><span>August 2025 &ndash; Present</span></p>
+        <ul>
+          <li>Tutor students in the calculus series, discrete, astronomy, Trigonometry, and calculus- and trig- based physics 1&amp;2</li>
+          <li>Coach students on problem-solving techniques, exam preparation, and conceptual understanding</li>
+          <li>Collaborate with faculty on student events and improvements to tutoring techniques</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Civil Engineering Intern</h3>
+        <p class="meta"><span>ARDOT, Yellville, AR</span><span>May 2025 &ndash; August 2025</span></p>
+        <ul>
+          <li>Coordinated on-site with civil engineers and surveyors to evaluate infrastructure integrity and assist with roadway improvement projects</li>
+          <li>Contributed to inspection reports and plan reviews, improving project documentation workflows</li>
+          <li>Developed skills in technical communication, regulatory compliance, and data collection for state infrastructure systems</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Resident Assistant</h3>
+        <p class="meta"><span>College of the Ozarks, Point Lookout, MO</span><span>January 2024 &ndash; January 2025</span></p>
+        <ul>
+          <li>Mediated conflicts, resolved resident concerns, and enforced safety standards for a residence hall of around 300 students</li>
+          <li>Planned and led community-building and educational events each semester</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <h3>Industrial Engineering Intern</h3>
+        <p class="meta"><span>Smithfield Foods, Kansas City, MO</span><span>May 2024 &ndash; August 2024</span></p>
+        <ul>
+          <li>Led an inventory restructuring and relabeling project, finished 7 months ahead of deadline; earned company award</li>
+          <li>Supported preventive maintenance scheduling to improve equipment reliability and reduce downtime</li>
+          <li>Assisted with system checks, data tracking, and basic mechanical troubleshooting to improve process efficiency</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    var PDF_URL = 'Hildebrand_Resume.pdf';
-    var pagesEl = document.getElementById('pages');
-    var statusEl = document.getElementById('status');
-    var pdfDoc = null, lastWidth = 0, renderToken = 0;
-
-    function showError() {
-      statusEl.innerHTML = 'The preview could not load. ' +
-        '<a href="' + PDF_URL + '">Open the resume PDF</a>';
-    }
-
-    async function renderAll() {
-      var token = ++renderToken;
-      var width = pagesEl.clientWidth;
-      lastWidth = width;
-      var dpr = Math.min(window.devicePixelRatio || 1, 3);
-      var fresh = [];
-      for (var n = 1; n <= pdfDoc.numPages; n++) {
-        var page = await pdfDoc.getPage(n);
-        if (token !== renderToken) return;
-        var base = page.getViewport({ scale: 1 });
-        var vp = page.getViewport({ scale: (width / base.width) * dpr });
-        var canvas = document.createElement('canvas');
-        canvas.width = Math.floor(vp.width);
-        canvas.height = Math.floor(vp.height);
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-        if (token !== renderToken) return;
-        fresh.push(canvas);
-      }
-      pagesEl.replaceChildren.apply(pagesEl, fresh);
-    }
-
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      pdfjsLib.getDocument(PDF_URL).promise
-        .then(function (doc) { pdfDoc = doc; return renderAll(); })
-        .then(function () { statusEl.remove(); })
-        .catch(showError);
-
-      var timer;
-      window.addEventListener('resize', function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          // Phones fire resize when the address bar hides; only redraw if the width changed.
-          if (pdfDoc && pagesEl.clientWidth !== lastWidth) renderAll();
-        }, 250);
-      });
-    } else {
-      showError();
-    }
-  </script>
+  <footer>Prefer the formatted version? <a href="Hildebrand_Resume.pdf">Open the PDF</a></footer>
 </body>
 </html>
